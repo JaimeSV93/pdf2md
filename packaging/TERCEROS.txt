@@ -1,0 +1,10 @@
+Componentes de terceros incluidos
+=================================
+- Tesseract OCR y modelos tessdata_fast — Apache License 2.0 — https://github.com/tesseract-ocr
+- PDFium (vía pypdfium2) — BSD-3-Clause / Apache-2.0 — https://github.com/pypdfium2-team/pypdfium2
+- pdfplumber — MIT — https://github.com/jsvine/pdfplumber
+- pdfminer.six — MIT — https://github.com/pdfminer/pdfminer.six
+- pytesseract — Apache License 2.0 — https://github.com/madmaze/pytesseract
+- Pillow — MIT-CMU (HPND) — https://python-pillow.org
+- tkinterdnd2 / tkdnd — MIT / BSD — https://github.com/Eliav2/tkinterdnd2
+- Python — PSF License — https://www.python.org

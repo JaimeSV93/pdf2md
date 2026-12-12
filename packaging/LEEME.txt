@@ -1,0 +1,16 @@
+PDF a Markdown
+==============
+
+Cómo usarlo:
+1. Abre "PDF a Markdown" (icono del escritorio o Pdf2MD.exe).
+2. Arrastra uno o varios PDF a la ventana, o pulsa "Elegir PDF...".
+3. Espera a que la barra llegue al final.
+4. Pulsa "Abrir carpeta del resultado".
+
+Junto a cada PDF aparecerá una carpeta "nombre (Markdown)" con:
+  - nombre.md      -> el texto en Markdown (es el archivo que hay que darle a la IA)
+  - imagenes\      -> las imágenes sacadas del PDF
+
+También puedes arrastrar un PDF directamente sobre el icono del programa.
+
+Todo funciona sin internet: tus documentos no salen del ordenador.

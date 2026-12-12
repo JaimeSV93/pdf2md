@@ -1,0 +1,6 @@
+# Todas con licencias compatibles con MIT (MIT, Apache-2.0, BSD, HPND)
+pdfplumber>=0.11      # MIT  - texto, posiciones, fuentes y tablas
+pypdfium2>=4.30       # Apache-2.0 / BSD-3 - renderizado de páginas e imágenes
+pytesseract>=0.3.10   # Apache-2.0 - puente con Tesseract OCR
+Pillow>=10            # HPND (tipo MIT)
+tkinterdnd2>=0.4      # MIT  - arrastrar y soltar en la ventana

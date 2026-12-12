@@ -1,0 +1,4 @@
+-r requirements.txt
+pytest>=8
+reportlab>=4   # BSD - solo para generar PDFs de prueba
+pyinstaller>=6 # GPL con excepción para empaquetar programas de cualquier licencia

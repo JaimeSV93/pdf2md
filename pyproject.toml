@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pdf2md"
+version = "0.1.0"
+description = "Convierte PDF (digitales o escaneados) a Markdown, 100 % local"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+dependencies = [
+    "pdfplumber>=0.11",
+    "pypdfium2>=4.30",
+    "pytesseract>=0.3.10",
+    "Pillow>=10",
+    "tkinterdnd2>=0.4",
+]
+
+[project.scripts]
+pdf2md = "pdf2md.cli:main"
+
+[tool.setuptools]
+packages = ["pdf2md"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

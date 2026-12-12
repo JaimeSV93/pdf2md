@@ -1,0 +1,60 @@
+name: Tests y ejecutable de Windows
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Instalar Tesseract
+        run: sudo apt-get update && sudo apt-get install -y tesseract-ocr tesseract-ocr-spa
+      - name: Instalar dependencias
+        run: pip install -r requirements.txt pytest reportlab
+      - name: Tests
+        run: python -m pytest -q
+
+  windows:
+    needs: tests
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Instalar Tesseract OCR
+        run: choco install tesseract -y --no-progress
+      - name: Instalar Inno Setup (si falta)
+        shell: pwsh
+        run: if (-not (Test-Path "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe")) { choco install innosetup -y --no-progress }
+      - name: Construir
+        shell: pwsh
+        run: ./packaging/build_windows.ps1
+      - name: Prueba del ejecutable en Windows
+        shell: pwsh
+        run: |
+          pip install reportlab
+          python tests/make_samples.py muestra.pdf
+          $env:PATH = "$PWD\dist\Pdf2MD\tesseract;$env:PATH"
+          python -m pdf2md muestra.pdf
+          Get-Content "muestra (Markdown)\muestra.md" -Encoding utf8
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Pdf2MD-Windows
+          path: salida/*
+      - name: Publicar versión (solo con etiquetas v*)
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: salida/*
